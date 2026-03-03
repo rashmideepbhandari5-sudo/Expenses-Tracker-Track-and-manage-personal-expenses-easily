@@ -242,8 +242,9 @@ def get_monthly_sales_stats():
             cur = con.cursor()
             cur.execute(
                 """
-                SELECT COALESCE(SUM(total_price), 0),
-                       COALESCE(SUM(quantity_sold), 0)
+                SELECT
+                    COALESCE(SUM(total_price), 0) as total_revenue,
+                    COALESCE(SUM(quantity_sold), 0) as items_sold
                 FROM sales
                 WHERE strftime('%Y-%m', sale_date) = strftime('%Y-%m', 'now')
                 """
